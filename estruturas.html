@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estruturas condicionais e repetição</title>
+</head>
+<body>
+    <h1>Classificação de lutadores</h1>
+    <script>
+        for (var count = 0; count < 3; count++) {
+            console.log("Repetição " + (count + 1));
+            
+            let peso = parseFloat(prompt("Digite seu peso:"));
+
+            if (isNaN(peso) || peso <= 0) {
+                alert('Por favor, digite um peso válido!');
+            } else if (peso <= 40) {
+                alert('Você é peso mosca');
+            } else if (peso >= 41 && peso <= 60) {
+                alert('Você é peso pena');
+            } else {
+                alert('Você é peso pesado');
+            }
+
+            console.log("Na repetição " + (count + 1) + " foi informado o peso " + peso + " kg");
+        }
+    </script>
+</body>
+</html>

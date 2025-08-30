@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classificação de Lutadores</title>
+  <!-- SweetAlert2 (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <h1>Classificação de lutadores</h1>
+
+  <script>
+    async function classificarLutadores() {
+      for (let count = 1; count <= 3; count++) {
+        const { value: peso } = await Swal.fire({
+          title: `Digite o peso do lutador ${count}`,
+          input: 'number',
+          inputAttributes: {
+            min: 1,
+            step: 0.1
+          },
+          confirmButtonText: 'Enviar',
+          showCancelButton: true,
+          cancelButtonText: 'Cancelar'
+        });
+
+        if (peso) {
+          let classificacao = "";
+
+          if (peso <= 40) {
+            classificacao = "Peso Mosca";
+          } else if (peso >= 41 && peso <= 60) {
+            classificacao = "Peso Pena";
+          } else {
+            classificacao = "Peso Pesado";
+          }
+
+          await Swal.fire({
+            title: `Resultado ${count}`,
+            html: `O lutador ${count} tem <b>${peso} kg</b> e é classificado como <b>${classificacao}</b>`,
+            icon: "info"
+          });
+
+          console.log(`Rodada ${count}: peso ${peso} kg → ${classificacao}`);
+        } else {
+          Swal.fire("Cancelado", "Você não digitou o peso", "error");
+          break;
+        }
+      }
+    }
+
+    // Executa quando a página abrir
+    classificarLutadores();
+  </script>
+</body>
+</html>
